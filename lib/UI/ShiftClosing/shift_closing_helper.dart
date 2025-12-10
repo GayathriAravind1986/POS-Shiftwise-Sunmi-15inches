@@ -28,10 +28,10 @@ Widget getShiftClosingReceiptWidget({
   required String cashDifference,
 }) {
   return Container(
-    width: 370, // Standard thermal printer width
+    width: 300, // Standard thermal printer width
     color: whiteColor, // Ensure white background
     child: Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 4.0),
+      padding: const EdgeInsets.symmetric(horizontal: 6.0, vertical: 2.0),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -329,8 +329,9 @@ Future<Uint8List?> captureMonochromeShiftReport(GlobalKey key) async {
     RenderRepaintBoundary boundary =
         key.currentContext!.findRenderObject() as RenderRepaintBoundary;
 
-    // Capture at higher resolution
-    ui.Image image = await boundary.toImage(pixelRatio: 1.5);
+    // Increased pixel ratio for better quality
+    ui.Image image =
+        await boundary.toImage(pixelRatio: 2.0); // Changed from 1.5
     ByteData? byteData = await image.toByteData(
       format: ui.ImageByteFormat.rawRgba,
     );
