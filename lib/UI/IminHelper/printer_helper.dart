@@ -24,11 +24,10 @@ Widget getThermalReceiptWidget({
   required String status,
 }) {
   return Container(
-    width: 300, // Reduced from 370 for better scaling
-    color: whiteColor,
+    width: 576, // Standard thermal printer width
+    color: whiteColor, // Ensure white background
     child: Padding(
-      padding: const EdgeInsets.symmetric(
-          horizontal: 6.0, vertical: 2.0), // Reduced padding
+      padding: const EdgeInsets.all(16.0),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -45,7 +44,7 @@ Widget getThermalReceiptWidget({
                   ),
                   textAlign: TextAlign.center,
                 ),
-                const SizedBox(height: 2), // Reduced from 4
+                const SizedBox(height: 4),
                 Text(
                   address,
                   style: const TextStyle(
@@ -59,14 +58,14 @@ Widget getThermalReceiptWidget({
                   Text(
                     "GST: $gst",
                     style: const TextStyle(
-                      fontSize: 16,
+                      fontSize: 16, // Increased from 12
                       color: blackColor,
                     ),
                   ),
                 Text(
                   "Phone: $phone",
                   style: const TextStyle(
-                    fontSize: 16,
+                    fontSize: 16, // Increased from 12
                     color: blackColor,
                     fontWeight: FontWeight.bold,
                   ),
@@ -74,13 +73,13 @@ Widget getThermalReceiptWidget({
               ],
             ),
           ),
-          const SizedBox(height: 4), // Reduced from 8
+          const SizedBox(height: 8),
 
           // Separator line
           Container(
-            height: 2, // Reduced from 4
+            height: 4,
             color: blackColor,
-            margin: const EdgeInsets.symmetric(vertical: 2), // Reduced from 4
+            margin: const EdgeInsets.symmetric(vertical: 4),
           ),
 
           // Order details
@@ -88,16 +87,16 @@ Widget getThermalReceiptWidget({
           _buildThermalLabelRow("Date: ", date),
           _buildThermalLabelRow("Type: ", orderType),
           _buildThermalLabelRow("Status: ", status),
-          if (orderType == 'LINE' || orderType == 'AC')
-            _buildThermalLabelRow("Table: ",
-                orderType == 'LINE' || orderType == 'AC' ? tableName : "N/A"),
-          if (orderType == 'LINE' || orderType == 'AC')
-            _buildThermalLabelRow("Waiter: ",
-                orderType == 'LINE' || orderType == 'AC' ? waiterName : "N/A"),
+          // if (orderType == 'LINE' || orderType == 'AC')
+          //   _buildThermalLabelRow("Table: ",
+          //       orderType == 'LINE' || orderType == 'AC' ? tableName : "N/A"),
+          // if (orderType == 'LINE' || orderType == 'AC')
+          //   _buildThermalLabelRow("Waiter: ",
+          //       orderType == 'LINE' || orderType == 'AC' ? waiterName : "N/A"),
           Container(
-            height: 2, // Reduced from 4
+            height: 4,
             color: blackColor,
-            margin: const EdgeInsets.symmetric(vertical: 2), // Reduced from 4
+            margin: const EdgeInsets.symmetric(vertical: 4),
           ),
 
           // Items header
@@ -105,71 +104,95 @@ Widget getThermalReceiptWidget({
 
           // Separator line
           Container(
-            height: 2, // Reduced from 4
+            height: 4,
             color: blackColor,
             margin: const EdgeInsets.symmetric(vertical: 2),
           ),
 
           // Items
+
           ...items.map((item) => Column(
-                children: [
-                  _buildThermalItemRow(
-                    item['name'],
-                    item['qty'],
-                    item['price'],
-                    item['total'],
-                  ),
-                  const SizedBox(height: 2), // Reduced from 5
-                ],
-              )),
+            children: [
+              _buildThermalItemRow(
+                item['name'],
+                item['qty'],
+                item['price'],
+                item['total'],
+              ),
+              const SizedBox(height: 5),
+            ],
+          )),
 
           // Separator line
           Container(
-            height: 2, // Reduced from 4
+            height: 4,
             color: blackColor,
-            margin: const EdgeInsets.symmetric(vertical: 2), // Reduced from 4
+            margin: const EdgeInsets.symmetric(vertical: 4),
           ),
 
           // Totals
-          _buildThermalTotalRow("Subtotal", subtotal),
-          const SizedBox(height: 2), // Reduced from 5
-          ...finalTax.map((item) => Column(
-                children: [
-                  _buildThermalTotalRow(
-                    item['name'] ?? '',
-                    double.tryParse(item['amt'].toString()) ?? 0.0,
-                  ),
-                  const SizedBox(height: 2), // Reduced from 5
-                ],
-              )),
+          //_buildThermalTotalRow("Subtotal", subtotal),
+          // const SizedBox(height: 5),
+          // ...finalTax.map((item) => Column(
+          //       children: [
+          //         _buildThermalTotalRow(
+          //           item['name'] ?? '',
+          //           double.tryParse(item['amt'].toString()) ?? 0.0,
+          //         ),
+          //         const SizedBox(height: 5),
+          //       ],
+          //     )),
+          //   _buildThermalTotalRow("Tax", tax),
           _buildThermalTotalRow("TOTAL", total, isBold: true),
 
           // Separator line
           Container(
-            height: 2, // Reduced from 4
+            height: 4,
             color: blackColor,
-            margin: const EdgeInsets.symmetric(vertical: 2), // Reduced from 4
+            margin: const EdgeInsets.symmetric(vertical: 4),
           ),
 
           Text(
             "Paid via: $paidBy",
             style: const TextStyle(
-              fontSize: 16,
+              fontSize: 16, // Increased from 12
               color: blackColor,
+              fontWeight: FontWeight.bold,
             ),
           ),
-          const SizedBox(height: 4), // Reduced from 8
+          const SizedBox(height: 8),
           const Center(
             child: Text(
               "Thank You, Visit Again!",
               style: TextStyle(
                 fontWeight: FontWeight.bold,
-                fontSize: 18,
+                fontSize: 18, // Increased from 12
                 color: blackColor,
               ),
             ),
           ),
-          const SizedBox(height: 20), // Reduced from 40
+          // const SizedBox(height: 8),
+          // const Center(
+          //   child: Text(
+          //     "Powered By",
+          //     style: TextStyle(
+          //       fontWeight: FontWeight.bold,
+          //       fontSize: 14, // Keep smaller for footer
+          //       color: blackColor,
+          //     ),
+          //   ),
+          // ),
+          // const Center(
+          //   child: Text(
+          //     "www.sentinixtechsolutions.com",
+          //     style: TextStyle(
+          //       fontWeight: FontWeight.bold,
+          //       fontSize: 14,
+          //       color: blackColor,
+          //     ),
+          //   ),
+          // ),
+          const SizedBox(height: 40),
         ],
       ),
     ),
@@ -180,7 +203,7 @@ Widget _buildThermalLabelRow(String label, String value) {
   final bool isOrderRow = label.trim().toLowerCase().contains("order#");
 
   return Padding(
-    padding: const EdgeInsets.symmetric(vertical: 0.5), // Reduced from 1.0
+    padding: const EdgeInsets.symmetric(vertical: 1.0),
     child: Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -188,7 +211,7 @@ Widget _buildThermalLabelRow(String label, String value) {
           label,
           style: TextStyle(
             fontWeight: isOrderRow ? FontWeight.bold : FontWeight.w600,
-            fontSize: isOrderRow ? 18 : 16,
+            fontSize: isOrderRow ? 20 : 18,
             color: blackColor,
           ),
         ),
@@ -196,7 +219,7 @@ Widget _buildThermalLabelRow(String label, String value) {
           value,
           style: TextStyle(
             fontWeight: isOrderRow ? FontWeight.bold : FontWeight.bold,
-            fontSize: isOrderRow ? 18 : 16,
+            fontSize: isOrderRow ? 20 : 18,
             color: blackColor,
           ),
         ),
@@ -214,10 +237,9 @@ Widget _buildThermalHeaderRow() {
         child: Text(
           "Item",
           style: TextStyle(
-            fontWeight: FontWeight.bold,
-            fontSize: 20,
-            color: blackColor,
-          ),
+              fontWeight: FontWeight.bold,
+              fontSize: 20,
+              color: blackColor), // Increased from 12
           textAlign: TextAlign.left,
         ),
       ),
@@ -226,10 +248,9 @@ Widget _buildThermalHeaderRow() {
         child: Text(
           "Qty",
           style: TextStyle(
-            fontWeight: FontWeight.bold,
-            fontSize: 20,
-            color: blackColor,
-          ),
+              fontWeight: FontWeight.bold,
+              fontSize: 20,
+              color: blackColor), // Increased from 12
           textAlign: TextAlign.center,
         ),
       ),
@@ -238,10 +259,9 @@ Widget _buildThermalHeaderRow() {
         child: Text(
           "Price",
           style: TextStyle(
-            fontWeight: FontWeight.bold,
-            fontSize: 20,
-            color: blackColor,
-          ),
+              fontWeight: FontWeight.bold,
+              fontSize: 20,
+              color: blackColor), // Increased from 12
           textAlign: TextAlign.center,
         ),
       ),
@@ -250,10 +270,9 @@ Widget _buildThermalHeaderRow() {
         child: Text(
           "Total",
           style: TextStyle(
-            fontWeight: FontWeight.bold,
-            fontSize: 20,
-            color: blackColor,
-          ),
+              fontWeight: FontWeight.bold,
+              fontSize: 20,
+              color: blackColor), // Increased from 12
           textAlign: TextAlign.end,
         ),
       ),
@@ -263,7 +282,7 @@ Widget _buildThermalHeaderRow() {
 
 Widget _buildThermalItemRow(String name, int qty, double price, double total) {
   return Padding(
-    padding: const EdgeInsets.symmetric(vertical: 0.5), // Reduced from 1.0
+    padding: const EdgeInsets.symmetric(vertical: 1.0),
     child: Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -272,10 +291,9 @@ Widget _buildThermalItemRow(String name, int qty, double price, double total) {
           child: Text(
             name,
             style: const TextStyle(
-              fontSize: 20,
-              fontWeight: FontWeight.bold,
-              color: blackColor,
-            ),
+                fontSize: 22,
+                fontWeight: FontWeight.bold,
+                color: blackColor), // Increased from 12
           ),
         ),
         Expanded(
@@ -284,10 +302,9 @@ Widget _buildThermalItemRow(String name, int qty, double price, double total) {
             '$qty',
             textAlign: TextAlign.center,
             style: const TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.bold,
-              color: blackColor,
-            ),
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+                color: blackColor), // Increased from 12
           ),
         ),
         Expanded(
@@ -296,8 +313,7 @@ Widget _buildThermalItemRow(String name, int qty, double price, double total) {
             '₹${price.toStringAsFixed(2)}',
             textAlign: TextAlign.center,
             style: const TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.bold,
+              fontSize: 18, fontWeight: FontWeight.bold, // Increased from 12
               color: blackColor,
             ),
           ),
@@ -308,8 +324,7 @@ Widget _buildThermalItemRow(String name, int qty, double price, double total) {
             '₹${total.toStringAsFixed(2)}',
             textAlign: TextAlign.end,
             style: const TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.bold,
+              fontSize: 18, fontWeight: FontWeight.bold, // Increased from 12
               color: blackColor,
             ),
           ),
@@ -322,7 +337,7 @@ Widget _buildThermalItemRow(String name, int qty, double price, double total) {
 Widget _buildThermalTotalRow(String label, double amount,
     {bool isBold = false}) {
   return Padding(
-    padding: const EdgeInsets.symmetric(vertical: 0.5), // Reduced from 1.0
+    padding: const EdgeInsets.symmetric(vertical: 1.0),
     child: Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -330,7 +345,9 @@ Widget _buildThermalTotalRow(String label, double amount,
           label,
           style: TextStyle(
             fontWeight: isBold ? FontWeight.bold : FontWeight.bold,
-            fontSize: isBold ? 20 : 16,
+            fontSize: isBold
+                ? 20
+                : 16, // Larger for TOTAL, increased base from 12 to 14
             color: blackColor,
           ),
         ),
@@ -338,7 +355,9 @@ Widget _buildThermalTotalRow(String label, double amount,
           '₹${amount.toStringAsFixed(2)}',
           style: TextStyle(
             fontWeight: isBold ? FontWeight.bold : FontWeight.bold,
-            fontSize: isBold ? 20 : 16,
+            fontSize: isBold
+                ? 20
+                : 16, // Larger for TOTAL, increased base from 12 to 14
             color: blackColor,
           ),
         ),
@@ -350,11 +369,10 @@ Widget _buildThermalTotalRow(String label, double amount,
 Future<Uint8List?> captureMonochromeReceipt(GlobalKey key) async {
   try {
     RenderRepaintBoundary boundary =
-        key.currentContext!.findRenderObject() as RenderRepaintBoundary;
+    key.currentContext!.findRenderObject() as RenderRepaintBoundary;
 
-    // Increased pixel ratio for better quality
-    ui.Image image =
-        await boundary.toImage(pixelRatio: 2.0); // Changed from 1.5
+    // FIXED: Use 3.0 pixel ratio for sharp text
+    ui.Image image = await boundary.toImage(pixelRatio: 3.0);
     ByteData? byteData = await image.toByteData(
       format: ui.ImageByteFormat.rawRgba,
     );
@@ -366,9 +384,11 @@ Future<Uint8List?> captureMonochromeReceipt(GlobalKey key) async {
     int originalHeight = image.height;
 
     // Sunmi printer expects exactly 384 pixels width
-    int targetWidth = 384;
-
-    // Scale down the image to fit printer width
+    int targetWidth = 576;
+    debugPrint('Original Image Width: $originalWidth');
+    debugPrint('Original Image Height: $originalHeight');
+    debugPrint('Printer expects width: $targetWidth');
+    // Scale to fit printer width
     double scale = targetWidth / originalWidth;
     int scaledWidth = targetWidth;
     int scaledHeight = (originalHeight * scale).round();
@@ -378,7 +398,6 @@ Future<Uint8List?> captureMonochromeReceipt(GlobalKey key) async {
 
     for (int y = 0; y < scaledHeight; y++) {
       for (int x = 0; x < scaledWidth; x++) {
-        // Map scaled coordinates back to original image
         int origX = (x / scale).round();
         int origY = (y / scale).round();
 
@@ -391,8 +410,9 @@ Future<Uint8List?> captureMonochromeReceipt(GlobalKey key) async {
             int b = pixels[pixelIndex + 2];
             int a = pixels[pixelIndex + 3];
 
+            // FIXED: Better threshold for sharper text
             double luminance = (0.299 * r + 0.587 * g + 0.114 * b);
-            int value = luminance > 128 ? 255 : 0;
+            int value = luminance > 160 ? 255 : 0; // Increased from 128
 
             monochromePixels.addAll([value, value, value, a]);
           }
@@ -426,3 +446,53 @@ Future<Uint8List?> captureMonochromeReceipt(GlobalKey key) async {
     return null;
   }
 }
+
+/*For Sunmi 15" POS devices, the thermal printer specifications are typically:
+
+Print Width: 58mm or 80mm thermal printer
+Pixel Width:
+
+58mm printer = 384 pixels (most common for built-in)
+80mm printer = 576 pixels (if external printer)
+
+Option 1: If you have a 58mm built-in printer (most common):
+*************************************************************
+Container(
+  width: 384,  // Standard 58mm
+  ...
+  padding: const EdgeInsets.all(12.0), // Slightly more padding
+)
+
+// In captureMonochromeReceipt:
+ui.Image image = await boundary.toImage(pixelRatio: 2.5); // Sharper
+int targetWidth = 384;
+
+Option 2: If you have an 80mm external printer:
+**********************************************
+Container(
+  width: 576,  // 80mm printer
+  ...
+  padding: const EdgeInsets.all(16.0),
+)
+
+// In captureMonochromeReceipt:
+ui.Image image = await boundary.toImage(pixelRatio: 3.0);
+int targetWidth = 576;
+****************************************************************************************************
+Check the actual printed receipt width with a ruler:
+
+58mm (about 2.3 inches) → use 384 pixels
+80mm (about 3.1 inches) → use 576 pixels
+
+
+Or check your Sunmi model specifications - look for the printer model (usually V2, T2, or similar)
+Most likely solution for Sunmi 15" with built-in printer:
+Container(
+  width: 384,
+  padding: const EdgeInsets.all(10.0),
+)
+
+// And in capture function:
+pixelRatio: 2.5,
+targetWidth: 384,
+*/

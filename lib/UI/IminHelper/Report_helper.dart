@@ -36,10 +36,10 @@ Widget getReportReceiptWidget({
   required bool showItems,
 }) {
   return Container(
-    width: 300,
+    width: 576,
     color: whiteColor,
     child: Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 6.0, vertical: 2.0),
+      padding: const EdgeInsets.all(16.0),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -60,10 +60,11 @@ Widget getReportReceiptWidget({
                 Text(
                   businessName,
                   style: const TextStyle(
-                    fontSize: 24,
+                    fontSize: 22,
                     fontWeight: FontWeight.bold,
                     color: blackColor,
                   ),
+                  textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 4),
                 Text(
@@ -822,9 +823,8 @@ Future<Uint8List?> captureMonochromeReport(GlobalKey key) async {
     RenderRepaintBoundary boundary =
         key.currentContext!.findRenderObject() as RenderRepaintBoundary;
 
-    // Increased pixel ratio for better quality
-    ui.Image image =
-        await boundary.toImage(pixelRatio: 2.0); // Changed from 1.5
+    // FIXED: Use 3.0 pixel ratio for sharp text
+    ui.Image image = await boundary.toImage(pixelRatio: 3.0);
     ByteData? byteData = await image.toByteData(
       format: ui.ImageByteFormat.rawRgba,
     );
@@ -836,9 +836,11 @@ Future<Uint8List?> captureMonochromeReport(GlobalKey key) async {
     int originalHeight = image.height;
 
     // Sunmi printer expects exactly 384 pixels width
-    int targetWidth = 384;
-
-    // Scale down the image to fit printer width
+    int targetWidth = 576;
+    debugPrint('Original Image Width: $originalWidth');
+    debugPrint('Original Image Height: $originalHeight');
+    debugPrint('Printer expects width: $targetWidth');
+    // Scale to fit printer width
     double scale = targetWidth / originalWidth;
     int scaledWidth = targetWidth;
     int scaledHeight = (originalHeight * scale).round();
@@ -848,7 +850,6 @@ Future<Uint8List?> captureMonochromeReport(GlobalKey key) async {
 
     for (int y = 0; y < scaledHeight; y++) {
       for (int x = 0; x < scaledWidth; x++) {
-        // Map scaled coordinates back to original image
         int origX = (x / scale).round();
         int origY = (y / scale).round();
 
@@ -861,8 +862,9 @@ Future<Uint8List?> captureMonochromeReport(GlobalKey key) async {
             int b = pixels[pixelIndex + 2];
             int a = pixels[pixelIndex + 3];
 
+            // FIXED: Better threshold for sharper text
             double luminance = (0.299 * r + 0.587 * g + 0.114 * b);
-            int value = luminance > 128 ? 255 : 0;
+            int value = luminance > 160 ? 255 : 0; // Increased from 128
 
             monochromePixels.addAll([value, value, value, a]);
           }
